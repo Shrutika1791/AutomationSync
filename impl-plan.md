@@ -2,11 +2,11 @@
 
 ## Status
 
-**Implementation, code-review remediation, and formal verification complete; Step 8 complete, PR #1 created**
+**Implementation, code-review remediation, and formal verification complete; Step 8 complete, PR #2 created**
 
 This plan is generated from `architecture.md`, `requirements.md`, and `design-review.md`. The user authorized application implementation on 2026-12-31 and clarified that a Maven application project is not required. Maven build scaffolding remains removed.
 
-The requirements and architecture baselines are approved. TASK-01 Maven setup is not required. TASK-02 through TASK-13 are implemented. Step 6 findings CR-01 through CR-04 have implementation dispositions. Step 7 verification is complete: production and test sources compile with `javac --release 21`; 43 of 46 focused TestNG tests passed, with 0 failures and 3 symlink tests skipped because this Windows environment cannot create symlinks. Live `apache/commons-lang` API, clone, report generation, and cleanup completed with exit 0. Exact-version advisory queries returned 0 advisories for the three local test dependencies. The Windows cleanup fix is implemented and tested. PR #1 was created through `gh CLI`; exact GitHub Copilot Agent Mode UI creation is not demonstrated. PR #1 is open and not merged.
+The requirements and architecture baselines are approved. TASK-01 Maven setup is not required. TASK-02 through TASK-13 are implemented. Step 6 findings CR-01 through CR-04 have implementation dispositions. Step 7 verification is complete: production and test sources compile with `javac --release 21`; 43 of 46 focused TestNG tests passed, with 0 failures and 3 symlink tests skipped because this Windows environment cannot create symlinks. Live `apache/commons-lang` API, clone, report generation, and cleanup completed with exit 0. Exact-version advisory queries returned 0 advisories for the three local test dependencies. The Windows cleanup fix is implemented and tested. PR #1 was closed and not merged after explicit approval. PR #2 was recreated through the current Copilot Agent Mode session using `gh CLI`; exact GitHub Copilot Agent Mode UI creation is not demonstrated. PR #2 is open and not merged.
 
 ## Execution Principles
 
@@ -54,7 +54,7 @@ The requirements and architecture baselines are approved. TASK-01 Maven setup is
 | P1 | TASK-13 | Add integration and output-document tests | Public GitHub fixtures, Markdown output, and errors | TASK-04 to TASK-12 | Implemented with controlled adapters and fixtures |
 | P1 | TASK-14 | Run verification suite and document evidence | Build, tests, secret scan, and verification report | TASK-12, TASK-13 | Done; see `verification-report.md` |
 | P2 | TASK-15 | Perform structured code review | `review-findings.md` and unresolved finding disposition | TASK-14 | Done; CR-01 through CR-04 dispositioned |
-| P2 | TASK-16 | Prepare changelog and pull request | `CHANGELOG.md` and PR description | TASK-14, TASK-15, human PR approval | Changelog and PR description prepared; feature branch pushed; PR #1 created |
+| P2 | TASK-16 | Prepare changelog and pull request | `CHANGELOG.md` and PR description | TASK-14, TASK-15, human PR approval | Changelog and PR description prepared; feature branch pushed; PR #1 closed; PR #2 created |
 
 ## Task Breakdown
 
@@ -197,11 +197,11 @@ The requirements and architecture baselines are approved. TASK-01 Maven setup is
 - Update `CHANGELOG.md`.
 - Generate Summary, Changes Made, Test Evidence, Known Limitations, and Reviewer Checklist.
 - Do not merge or bypass branch protections.
-- Status: Changelog and PR description are prepared. `feature/DEMO-101` is pushed to `origin` with the project diff against `main`. PR #1 was created through `gh CLI`; exact Agent Mode UI creation is not demonstrated. No merge was performed.
+- Status: Changelog and PR description are prepared. `feature/DEMO-101` is pushed to `origin` with the project diff against `main`. PR #1 was closed and not merged. PR #2 was recreated through the current Copilot Agent Mode session using `gh CLI`; exact Agent Mode UI creation is not demonstrated. No merge was performed.
 
 ## Files Expected to Change
 
-Implemented source files are under `src/main/java/com/capstone/docsync/`; focused TestNG tests are under `src/test/java/com/capstone/docsync/`. `review-findings.md`, `verification-report.md`, `CHANGELOG.md`, and the local `pull-request-description.md` draft are complete. The feature branch is pushed and PR #1 is open.
+Implemented source files are under `src/main/java/com/capstone/docsync/`; focused TestNG tests are under `src/test/java/com/capstone/docsync/`. `review-findings.md`, `verification-report.md`, `CHANGELOG.md`, and the local `pull-request-description.md` draft are complete. The feature branch is pushed and PR #2 is open.
 
 ## Verification Commands
 
