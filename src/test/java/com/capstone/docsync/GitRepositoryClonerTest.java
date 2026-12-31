@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.DosFileAttributeView;
 import java.time.Duration;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.testng.annotations.Test;
+import org.testng.SkipException;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -118,6 +120,27 @@ public class GitRepositoryClonerTest {
                         GitHubRepositoryUrl.parse("https://github.com/example/sample")));
 
         assertEquals(calls.get(), 1);
+    }
+
+    @Test
+    public void cleanupDeletesReadOnlyCheckoutFiles() throws Exception {
+        Path workingDirectory = Files.createTempDirectory("docsync-readonly-");
+        Path repositoryDirectory = workingDirectory.resolve("repository");
+        Files.createDirectories(repositoryDirectory.resolve(".git").resolve("objects").resolve("pack"));
+        Path readOnlyFile = repositoryDirectory.resolve(".git").resolve("objects")
+                .resolve("pack").resolve("pack-readonly.rev");
+        Files.writeString(readOnlyFile, "read-only");
+        DosFileAttributeView attributes =
+                Files.getFileAttributeView(readOnlyFile, DosFileAttributeView.class);
+        if (attributes == null) {
+            throw new SkipException("DOS file attributes are unavailable.");
+        }
+        attributes.setReadOnly(true);
+
+        new GitRepositoryCloner().cleanup(
+                new RepositoryCheckout(workingDirectory, repositoryDirectory));
+
+        assertFalse(Files.exists(workingDirectory));
     }
 
     private static void writeOutput(ProcessBuilder builder, String output) throws IOException {

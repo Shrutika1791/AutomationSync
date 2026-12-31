@@ -3,6 +3,7 @@ package com.capstone.docsync;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.DosFileAttributeView;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZonedDateTime;
@@ -166,6 +167,11 @@ public final class GitRepositoryCloner implements RepositoryCloner {
         }
         try (Stream<Path> paths = Files.walk(directory)) {
             for (Path path : paths.sorted((left, right) -> right.compareTo(left)).toList()) {
+                DosFileAttributeView dosAttributes =
+                        Files.getFileAttributeView(path, DosFileAttributeView.class);
+                if (dosAttributes != null) {
+                    dosAttributes.setReadOnly(false);
+                }
                 Files.deleteIfExists(path);
             }
         }

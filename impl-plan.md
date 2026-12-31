@@ -6,7 +6,7 @@
 
 This plan is generated from `architecture.md`, `requirements.md`, and `design-review.md`. The user authorized application implementation on 2026-12-31 and clarified that a Maven application project is not required. Maven build scaffolding remains removed.
 
-The requirements and architecture baselines are approved. TASK-01 Maven setup is not required. TASK-02 through TASK-13 are implemented. The Step 6 findings CR-01 through CR-03 have implementation dispositions, and Step 7 verification is complete: production and test sources compile with `javac --release 21`; 42 of 45 focused TestNG tests passed, with 0 failures and 3 symlink tests skipped because this Windows environment cannot create symlinks. No live GitHub request or clone was run. Step 8 changelog and PR-description materials are prepared. Commit `146771d5c82050b62d2c8bde8e01aae83a6458a5` is pushed on `feature/DEMO-101` against `main`. Pull Request `#1` was created at `https://github.com/Shrutika1791/AutomationSync/pull/1`; no merge was performed.
+The requirements and architecture baselines are approved. TASK-01 Maven setup is not required. TASK-02 through TASK-13 are implemented. Step 6 findings CR-01 through CR-04 have implementation dispositions. Step 7 verification is complete: production and test sources compile with `javac --release 21`; 43 of 46 focused TestNG tests passed, with 0 failures and 3 symlink tests skipped because this Windows environment cannot create symlinks. Live `apache/commons-lang` API, clone, report generation, and cleanup completed with exit 0. Exact-version advisory queries returned 0 advisories for the three local test dependencies. The Windows cleanup fix is implemented and tested. PR #1 was created through `gh CLI`; exact GitHub Copilot Agent Mode UI creation is not demonstrated. PR #1 is open and not merged.
 
 ## Execution Principles
 
@@ -53,7 +53,7 @@ The requirements and architecture baselines are approved. TASK-01 Maven setup is
 | P1 | TASK-12 | Add unit tests | Coverage for validation, extractors, filtering, and rendering | TASK-02 to TASK-11 | Implemented |
 | P1 | TASK-13 | Add integration and output-document tests | Public GitHub fixtures, Markdown output, and errors | TASK-04 to TASK-12 | Implemented with controlled adapters and fixtures |
 | P1 | TASK-14 | Run verification suite and document evidence | Build, tests, secret scan, and verification report | TASK-12, TASK-13 | Done; see `verification-report.md` |
-| P2 | TASK-15 | Perform structured code review | `review-findings.md` and unresolved finding disposition | TASK-14 | Done; CR-01 through CR-03 dispositioned |
+| P2 | TASK-15 | Perform structured code review | `review-findings.md` and unresolved finding disposition | TASK-14 | Done; CR-01 through CR-04 dispositioned |
 | P2 | TASK-16 | Prepare changelog and pull request | `CHANGELOG.md` and PR description | TASK-14, TASK-15, human PR approval | Changelog and PR description prepared; feature branch pushed; PR #1 created |
 
 ## Task Breakdown
@@ -197,7 +197,7 @@ The requirements and architecture baselines are approved. TASK-01 Maven setup is
 - Update `CHANGELOG.md`.
 - Generate Summary, Changes Made, Test Evidence, Known Limitations, and Reviewer Checklist.
 - Do not merge or bypass branch protections.
-- Status: Changelog and PR description are prepared. `feature/DEMO-101` is pushed to `origin` with the 45-file project diff against `main`. PR #1 was created at `https://github.com/Shrutika1791/AutomationSync/pull/1`; no merge was performed.
+- Status: Changelog and PR description are prepared. `feature/DEMO-101` is pushed to `origin` with the project diff against `main`. PR #1 was created through `gh CLI`; exact Agent Mode UI creation is not demonstrated. No merge was performed.
 
 ## Files Expected to Change
 
@@ -207,7 +207,7 @@ Implemented source files are under `src/main/java/com/capstone/docsync/`; focuse
 
 The application has no build-system project file. The implementation was compiled directly with `javac --release 21`; tests were compiled and run with TestNG 7.11.0, JCommander 1.83, and SLF4J API 2.0.16 on the classpath.
 
-Latest verification evidence: 45 tests run, 42 passed, 0 failed, and 3 skipped. The suite covered URL parsing, metadata parsing and 429 retries, README precedence, root/module Maven dependencies (including profile entries), secret filtering, sanitized failures, report sections, output failure handling, clone retries, and clone timeouts. The skipped tests are the README, root-POM, and module-directory symlink cases; this environment does not permit symlink creation. No live GitHub API or clone request was run. Full details are in `verification-report.md`.
+Latest verification evidence: 46 tests run, 43 passed, 0 failed, and 3 skipped. The suite covered URL parsing, metadata parsing and 429 retries, README precedence, root/module Maven dependencies (including profile entries), secret filtering, sanitized failures, report sections, output failure handling, clone retries, clone timeouts, and Windows read-only cleanup. The skipped tests are the README, root-POM, and module-directory symlink cases; this environment does not permit symlink creation. Live `apache/commons-lang` API, clone, report generation, and cleanup completed with exit 0. Full details are in `verification-report.md`.
 
 Required verification categories:
 

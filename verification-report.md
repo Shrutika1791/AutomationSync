@@ -8,7 +8,7 @@
 
 - Production and test sources were compiled for Java 21 using the installed JDK.
 - Tests ran with TestNG 7.11.0, JCommander 1.83, and SLF4J API 2.0.16 from the local dependency cache. No build-system project or dependency manifest was added.
-- The test run used controlled API/process adapters and local repository fixtures; it did not access GitHub.
+- The controlled test run used API/process adapters and local repository fixtures. A separate live GitHub API and clone run was performed against `apache/commons-lang`.
 
 ## Commands and Results
 
@@ -30,7 +30,11 @@ java -cp "$classes;$testng;$jcommander;$slf4j" org.testng.TestNG `
 
 - Main-source compilation: passed.
 - Test-source compilation: passed.
-- TestNG: 45 total; 42 passed, 0 failed, 3 skipped. TestNG returned exit code 2 because of the skips.
+- TestNG: 46 total; 43 passed, 0 failed, 3 skipped. TestNG returned exit code 2 because of the skips.
+- Targeted cleanup regression: 7 total; 7 passed, 0 failed, 0 skipped.
+- Live public repository integration: `https://github.com/apache/commons-lang` exited 0. API metadata, clone, service generation, report rendering, and cleanup completed.
+- Live report quality check: Repository Name, Description, README, and Maven Dependencies sections were present; report length 8,659 characters.
+- Exact-version GitHub Advisory API queries for TestNG 7.11.0, JCommander 1.83, and SLF4J API 2.0.16 each returned 0 advisories.
 - Skipped tests: `doesNotReadRootReadmeSymlinkOutsideCheckout`, `rejectsRootPomSymlinkOutsideCheckout`, and `rejectsModuleDirectorySymlinkOutsideCheckout`. Windows did not permit symlink creation in this environment. These cases are not counted as passing tests.
 
 ## Requirement and Acceptance-Criteria Traceability
@@ -52,20 +56,21 @@ java -cp "$classes;$testng;$jcommander;$slf4j" org.testng.TestNG `
 - **CR-01:** README candidates and root POM files are rejected when symlinked. Module POM paths are checked to remain under the resolved checkout root. The three dedicated symlink tests were skipped as noted above; implementation guards were inspected, but those test paths lack runtime evidence in this environment.
 - **CR-02:** Profile dependencies and profile dependency-management entries are extracted; the focused profile fixture test passed.
 - **CR-03:** Clone retry classification, numeric and HTTP-date `Retry-After`, bounded delays, permanent-failure behavior, retry exhaustion, and timeout handling have focused tests; they passed.
+- **CR-04:** Live integration exposed Windows cleanup failure on a read-only Git pack `.rev` file. Cleanup now clears DOS read-only attributes before deletion; focused regression and live cleanup passed.
 
 ## Output and Sensitive-Data Checks
 
 - The focused report tests passed for the approved report sections and missing-value behavior.
 - A targeted scan for common credential patterns matched only intentional fake-secret fixtures in test sources. No matching credential material was found in production source or documentation. This pattern scan is not a guarantee of detecting every sensitive value.
-- No live report against a public GitHub repository was generated.
+- Live `apache/commons-lang` report generation completed with exit 0. Report sections and content quality were checked.
 
 ## Not Run / Limitations
 
-- Live GitHub API access and public repository cloning were not run.
+- Live GitHub API access and public repository cloning were run against `apache/commons-lang`; the run completed successfully.
 - The three symlink tests could not run because symlink creation was unavailable.
-- No standalone dependency or vulnerability scanner is configured; no dependency-safety claim is made.
+- No standalone dependency or vulnerability scanner is configured. Exact-version advisory queries are documented in `dependency-safety-report.md`; no full transitive scan claim is made.
 - The SLF4J runtime emitted the warning that no logging provider is configured; this did not fail compilation or tests.
 
 ## Verification Decision
 
-Compilation and all executable tests passed with no test failures. CR-01 through CR-03 have implementation dispositions documented in `review-findings.md`. The symlink-specific test limitation remains explicit. Step 7 is complete; Step 8 remains gated on explicit human approval.
+Compilation and all executable tests passed with no test failures. Live `apache/commons-lang` integration completed with exit 0 and cleanup succeeded after the Windows read-only cleanup fix. CR-01 through CR-04 have implementation dispositions documented in `review-findings.md`. The symlink-specific test limitation remains explicit. Step 7 is complete; Step 8 remains gated on explicit human approval.
