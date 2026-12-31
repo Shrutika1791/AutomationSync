@@ -2,7 +2,7 @@
 
 ## Status
 
-**Implementation, code-review remediation, and formal verification complete; Step 8 draft prepared, PR creation pending**
+**Implementation, code-review remediation, and formal verification complete; Step 8 complete, PR #1 created**
 
 This plan is generated from `architecture.md`, `requirements.md`, and `design-review.md`. The user authorized application implementation on 2026-12-31 and clarified that a Maven application project is not required. Maven build scaffolding remains removed.
 
