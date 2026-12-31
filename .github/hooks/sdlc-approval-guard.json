@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "node .github/hooks/sdlc-approval-guard.cjs",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}
